@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+<title id="title">It's Boots Weather — Turquoise Chelsea Boot Campaign</title>
+<desc id="desc">Editorial campaign for a premium genuine cow leather Chelsea boot, with a bold black headline and turquoise brand footer.</defs>
+<defs>
+  <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#e5e6e7"/><stop offset="1" stop-color="#b7b9bb"/></linearGradient>
+  <linearGradient id="leather" x2="0.1" y2="1"><stop stop-color="#303033"/><stop offset=".5" stop-color="#0a0a0c"/><stop offset="1" stop-color="#252528"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="24"/></filter>
+</defs>
+<rect width="1200" height="900" fill="#ececed"/>
+<rect x="0" y="0" width="1200" height="790" fill="url(#wall)"/>
+<path d="M0 660 Q260 620 560 670 T1200 645 V790 H0Z" fill="#a7a9ab" opacity=".45"/>
+<g opacity=".08" fill="#606166"><path d="M70 230h1100v4H70zM0 380h1200v3H0zM150 520h900v3H150z"/></g>
+<text x="112" y="115" font-family="Arial,sans-serif" font-size="44" font-weight="800" letter-spacing="-2" fill="#111">IT’S</text>
+<text x="90" y="188" font-family="Arial,sans-serif" font-size="118" font-weight="800" letter-spacing="-6" fill="#111">Boots</text>
+<text x="90" y="286" font-family="Arial,sans-serif" font-size="108" font-weight="800" letter-spacing="-6" fill="#111">weather.</text>
+<ellipse cx="660" cy="710" rx="390" ry="55" fill="#101011" opacity=".26" filter="url(#shadow)"/>
+<!-- rear boot -->
+<g transform="translate(430 300) rotate(-7)">
+<path d="M420 40 Q455 45 465 90 L478 300 Q490 365 570 398 Q665 440 720 500 Q752 540 735 565 Q708 585 620 584 L155 578 Q120 575 108 550 Q92 518 120 485 L310 370 Q345 335 345 300 L330 100 Q340 42 420 40Z" fill="url(#leather)" stroke="#4c4b4d" stroke-width="5"/>
+<path d="M385 55 Q416 45 436 78 L452 306 Q458 370 530 406 Q615 450 680 500 Q712 530 700 550 L154 550 Q140 520 173 490 L335 382 Q365 350 365 300 L350 100 Q355 60 385 55Z" fill="none" stroke="#656467" stroke-width="3" opacity=".7"/>
+<rect x="390" y="94" width="84" height="226" rx="35" fill="#080809" stroke="#424144" stroke-width="4"/>
+<path d="M414 90 L414 316 M449 90 L449 316" stroke="#777578" opacity=".25" stroke-width="2"/>
+<path d="M345 40 Q360 18 373 32 L390 67" fill="none" stroke="#222224" stroke-width="18" stroke-linecap="round"/>
+</g>
+<!-- foreground boot -->
+<g transform="translate(210 335)">
+<path d="M470 15 Q505 18 517 65 L530 310 Q540 382 628 425 Q740 475 800 548 Q835 587 812 615 Q785 638 690 634 L150 620 Q92 616 80 579 Q66 544 110 505 L335 385 Q385 348 382 298 L370 80 Q382 22 470 15Z" fill="url(#leather)" stroke="#454447" stroke-width="6"/>
+<path d="M440 34 Q470 30 486 65 L499 310 Q508 383 592 426 Q705 478 770 540 Q798 575 783 595 L155 595 Q133 570 166 535 L352 400 Q402 365 399 300 L387 86 Q396 39 440 34Z" fill="none" stroke="#727174" stroke-width="4" opacity=".75"/>
+<rect x="425" y="86" width="95" height="250" rx="44" fill="#080809" stroke="#5b595d" stroke-width="4"/>
+<path d="M455 85 V334 M491 85 V334" stroke="#777477" stroke-width="2" opacity=".3"/>
+<path d="M365 60 Q384 30 402 47 L420 87" fill="none" stroke="#252426" stroke-width="18" stroke-linecap="round"/>
+<path d="M110 580 Q410 600 785 584" fill="none" stroke="#77767a" stroke-width="4" opacity=".7"/>
+<path d="M80 578 Q125 610 310 616 L700 635 Q780 636 812 615 L816 645 Q800 676 702 670 L130 650 Q65 643 60 612Z" fill="#101012" stroke="#373638" stroke-width="5"/>
+<path d="M100 635 Q250 653 450 657 T760 650" stroke="#77767a" stroke-width="3" fill="none" opacity=".6"/>
+</g>
+<rect y="790" width="1200" height="110" fill="#08d3c6"/>
+<text x="50" y="825" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#101111">YOUR</text>
+<text x="48" y="868" font-family="Arial,sans-serif" font-size="68" font-weight="900" letter-spacing="-4" fill="#111">TURQUOISE</text>
+<text x="1145" y="827" text-anchor="end" font-family="Arial,sans-serif" font-size="28" font-weight="500" fill="#101111">PREMIUM GENUINE COW LEATHER CHELSEA BOOT.</text>
+<text x="1145" y="870" text-anchor="end" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#101111">LET’S MATCH THE VIBE TO THE WEATHER.</text>
+</svg>
