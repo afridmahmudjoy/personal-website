@@ -7354,3 +7354,36 @@ html[data-theme="light"] #home .hero-name > strong :is(.hero-name-support,.hero-
   #home .portrait-frame .hero-skill-rotator { margin-top: 5px !important; min-height: 1.7rem !important; }
   #home .portrait-frame .hero-skill-words { height: 1.5rem !important; }
 }
+
+/* One quieter, more considered palette for gradient type throughout the site. */
+:root {
+  --type-gradient-start:#e3ece8;
+  --type-gradient-mid:#aec8bd;
+  --type-gradient-end:#819f96;
+}
+html[data-theme="light"] {
+  --type-gradient-start:#18383b;
+  --type-gradient-mid:#28756d;
+  --type-gradient-end:#658384;
+}
+#home :is(.hero-name > strong,.hero-name em,.hero-name-support,.hero-name-nickname,
+  .hero-skill-typewriter,.hero-skill-words > span,.hero-stats strong,.hero-stats strong span,.gradient-word),
+#portfolio-content :is(.about-grid h2,.section-heading h2,.section-heading h2 .muted,
+  .creative-dna-head h3,.creative-dna-head h3 span,.creative-dna-detail h4,
+  .skills-overview-card h3,.experience-overview-card h3,.experience-overview-period,
+  .education-list h3,.education-list article > span,.turquoise-identity h2,
+  .turquoise-identity h2 span,.contact-section h2,.portfolio-category-heading h3,
+  .about-section .stats-strip strong,.credentials-showcase-card strong),
+.joy-loader-core {
+  background-image:linear-gradient(108deg,var(--type-gradient-start) 0%,var(--type-gradient-mid) 56%,var(--type-gradient-end) 100%)!important;
+  background-size:100% 100%!important;
+  background-position:0 50%!important;
+  background-clip:text!important;
+  -webkit-background-clip:text!important;
+  color:transparent!important;
+  -webkit-text-fill-color:transparent!important;
+  animation:none!important;
+  filter:none!important;
+  text-shadow:none!important;
+}
+
