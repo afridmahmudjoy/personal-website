@@ -5761,3 +5761,50 @@ html[data-theme="light"] .opening-grid.section-wrap {
 .turquoise-section.v5-brand-on::before { opacity:1; }
 @media (prefers-reduced-motion:reduce) { .dna-node,.creative-dna-tab,.skills-overview-card,.skills-overview-card::after,.experience-overview-list::before,.experience-overview-card,.experience-overview-card::before,.turquoise-section::before { transition:none!important; } .experience-overview-card.v5-timeline-ready { opacity:1!important;transform:none!important; } }
 @media (max-width:540px) { .experience-overview-list::before { left:5px; } .experience-overview-card { padding-left:23px!important; } .experience-overview-card::before { left:1px;top:22px; } }
+
+/* HERO HEADING HOTFIX — remove stray decorative/caret artefacts below “Ideas”. */
+#hero-title {
+  position: relative;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 22px 0 20px;
+  padding: 0;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  font-size: clamp(58px, 7.6vw, 92px) !important;
+  line-height: .94 !important;
+  letter-spacing: -.082em !important;
+  text-decoration: none !important;
+  caret-color: transparent !important;
+}
+#hero-title::before,
+#hero-title::after,
+#hero-title .gradient-word::before,
+#hero-title .gradient-word::after {
+  content: none !important;
+  display: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  background: none !important;
+}
+#hero-title .gradient-word {
+  display: block;
+  width: fit-content;
+  margin: 0;
+  padding: 0;
+  border: 0 !important;
+  text-decoration: none !important;
+  line-height: .94;
+}
+@media (max-width: 620px) {
+  #hero-title {
+    width: 100%;
+    margin: 16px 0 14px !important;
+    font-size: clamp(48px, 13.5vw, 66px) !important;
+    line-height: .98 !important;
+    letter-spacing: -.075em !important;
+  }
+}
