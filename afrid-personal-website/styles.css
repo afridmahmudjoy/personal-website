@@ -7387,3 +7387,51 @@ html[data-theme="light"] {
   text-shadow:none!important;
 }
 
+
+/* Match the reference clip: a slow cool-white to periwinkle light sweep. */
+:root {
+  --type-gradient-start:#f0f3f7;
+  --type-gradient-mid:#b8c7dc;
+  --type-gradient-end:#91aaf0;
+}
+html[data-theme="light"] {
+  --type-gradient-start:#24374d;
+  --type-gradient-mid:#5375aa;
+  --type-gradient-end:#737ec5;
+}
+@keyframes reference-gradient-sweep {
+  from { background-position:0% 50%; }
+  to { background-position:100% 50%; }
+}
+#home :is(.hero-name > strong,.hero-name em,.hero-name-support,.hero-name-nickname,
+  .hero-skill-typewriter,.hero-skill-words > span,.hero-stats strong,.hero-stats strong span,.gradient-word),
+#portfolio-content :is(.about-grid h2,.section-heading h2,.section-heading h2 .muted,
+  .creative-dna-head h3,.creative-dna-head h3 span,.creative-dna-detail h4,
+  .skills-overview-card h3,.experience-overview-card h3,.experience-overview-period,
+  .education-list h3,.education-list article > span,.turquoise-identity h2,
+  .turquoise-identity h2 span,.contact-section h2,.portfolio-category-heading h3,
+  .about-section .stats-strip strong,.credentials-showcase-card strong),
+.joy-loader-core {
+  background-image:linear-gradient(108deg,var(--type-gradient-start) 0%,var(--type-gradient-mid) 38%,var(--type-gradient-end) 66%,var(--type-gradient-start) 100%)!important;
+  background-size:220% 100%!important;
+  background-position:0% 50%!important;
+  background-clip:text!important;
+  -webkit-background-clip:text!important;
+  color:transparent!important;
+  -webkit-text-fill-color:transparent!important;
+  animation:reference-gradient-sweep 8s ease-in-out infinite alternate!important;
+  filter:drop-shadow(0 0 9px color-mix(in srgb,var(--type-gradient-end) 15%,transparent))!important;
+  text-shadow:none!important;
+}
+@media(prefers-reduced-motion:reduce) {
+  #home :is(.hero-name > strong,.hero-name em,.hero-name-support,.hero-name-nickname,
+    .hero-skill-typewriter,.hero-skill-words > span,.hero-stats strong,.hero-stats strong span,.gradient-word),
+  #portfolio-content :is(.about-grid h2,.section-heading h2,.section-heading h2 .muted,
+    .creative-dna-head h3,.creative-dna-head h3 span,.creative-dna-detail h4,
+    .skills-overview-card h3,.experience-overview-card h3,.experience-overview-period,
+    .education-list h3,.education-list article > span,.turquoise-identity h2,
+    .turquoise-identity h2 span,.contact-section h2,.portfolio-category-heading h3,
+    .about-section .stats-strip strong,.credentials-showcase-card strong),
+  .joy-loader-core { animation:none!important; }
+}
+
