@@ -7008,3 +7008,102 @@ html[data-theme="light"] #home .hero-name > strong :is(.hero-name-support,.hero-
     box-shadow: 0 8px 20px var(--shadow) !important;
   }
 }
+
+
+/* V4 mobile hero sizing correction — compact spacing and portrait scale.
+   Scoped to phones so tablet/desktop composition remains unchanged. */
+@media (max-width: 620px) {
+  #home.opening {
+    padding: 12px 0 16px !important;
+  }
+  #home .hero-window {
+    width: calc(100% - 30px) !important;
+  }
+  #home .opening-grid.section-wrap {
+    gap: 12px !important;
+    padding: 12px 0 8px !important;
+  }
+  #home .opening-copy .eyebrow {
+    font-size: 8px !important;
+    line-height: 1.4 !important;
+  }
+  #home .hero-name {
+    margin: 10px 0 0 !important;
+  }
+  #home .hero-name > strong {
+    font-size: clamp(20px, 6vw, 26px) !important;
+  }
+  #home .hero-name-nickname {
+    font-size: 1.85em !important;
+  }
+  #home .opening h1 {
+    max-width: 10ch !important;
+    margin: 9px 0 10px !important;
+    font-size: clamp(40px, 10.8vw, 52px) !important;
+    line-height: .94 !important;
+    letter-spacing: -.078em !important;
+  }
+  #home .hero-intro {
+    max-width: 39em !important;
+    font-size: 12px !important;
+    line-height: 1.52 !important;
+  }
+  #home .hero-stats {
+    gap: 12px !important;
+    margin-top: 13px !important;
+    padding-top: 10px !important;
+  }
+  #home .hero-stats strong {
+    font-size: clamp(27px, 7.8vw, 33px) !important;
+  }
+  #home .hero-stats small {
+    max-width: 15ch !important;
+    font-size: 6.5px !important;
+    line-height: 1.35 !important;
+  }
+  #home .hero-actions {
+    gap: 7px 12px !important;
+    margin-top: 13px !important;
+  }
+  #home .explore-button {
+    min-height: 48px !important;
+    padding: 5px 9px 5px 12px !important;
+  }
+  #home .explore-button strong { font-size: 9px !important; }
+  #home .explore-button small { font-size: 7px !important; }
+  #home .hero-contact-link {
+    padding-block: 5px !important;
+    font-size: 8px !important;
+  }
+  #home .hero-visual {
+    height: clamp(180px, 48vw, 220px) !important;
+    min-height: 0 !important;
+    max-height: 220px !important;
+    margin: 2px 0 0 !important;
+  }
+  #home .portrait-frame {
+    width: clamp(118px, 39vw, 158px) !important;
+    max-width: 158px !important;
+    margin-top: 0 !important;
+  }
+  #home .portrait-frame .hero-skill-rotator {
+    margin-top: 8px !important;
+  }
+  #home .availability-badge {
+    top: 1% !important;
+    padding: 5px 8px !important;
+    font-size: 6px !important;
+  }
+  #home .concept { padding: 5px 7px !important; }
+  #home .concept-icon { font-size: 13px !important; }
+}
+@media (max-width: 380px) {
+  #home .opening-grid.section-wrap { gap: 9px !important; }
+  #home .opening h1 { font-size: clamp(37px, 10.4vw, 43px) !important; }
+  #home .hero-intro { font-size: 11px !important; }
+  #home .hero-stats { gap: 9px !important; }
+  #home .hero-stats small { font-size: 6px !important; }
+  #home .hero-visual { height: 174px !important; }
+  #home .portrait-frame { width: 116px !important; }
+  #home .concept { display: none !important; }
+}
