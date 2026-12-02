@@ -7016,7 +7016,7 @@ html[data-theme="light"] #home .hero-name > strong :is(.hero-name-support,.hero-
   50% { background-position: 100% 50%; }
   100% { background-position: 0% 50%; }
 }
-:where(
+html[data-theme] body :is(
   .joy-loader-core,
   .hero-skill-typewriter,
   .portrait-frame .hero-skill-words > span,
@@ -7052,7 +7052,7 @@ html[data-theme="light"] #home .hero-name > strong :is(.hero-name-support,.hero-
   animation: v4-blue-text-gradient-flow 7s ease-in-out infinite !important;
 }
 @media (prefers-reduced-motion: reduce) {
-  :where(
+  html[data-theme] body :is(
     .joy-loader-core,.hero-skill-typewriter,.portrait-frame .hero-skill-words > span,
     .gradient-word,#home .hero-name > strong,
     #home .hero-name > strong :is(.hero-name-support,.hero-name-nickname),
