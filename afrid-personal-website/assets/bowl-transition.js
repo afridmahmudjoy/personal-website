@@ -13,8 +13,8 @@
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const getPalette = () => document.documentElement.dataset.theme === 'light'
-    ? { light: true, base: [255, 255, 255], inner: [155, 215, 226], glow: [78, 182, 174], rim: [204, 213, 255], ink: [11, 29, 58], accent: [8, 127, 116], highlightEnd: [112, 86, 181], ghost: [150, 169, 182] }
-    : { light: false, base: [7, 17, 32], inner: [8, 37, 49], glow: [76, 221, 201], rim: [45, 54, 99], ink: [244, 248, 255], accent: [70, 231, 205], highlightEnd: [166, 138, 255], ghost: [128, 151, 174] };
+    ? { light: true, base: [245, 247, 244], inner: [191, 218, 211], glow: [92, 168, 151], rim: [185, 207, 201], ink: [21, 48, 54], accent: [11, 120, 107], highlightEnd: [65, 150, 133], ghost: [120, 142, 139] }
+    : { light: false, base: [13, 21, 24], inner: [24, 54, 57], glow: [72, 163, 143], rim: [42, 60, 64], ink: [237, 244, 241], accent: [112, 200, 179], highlightEnd: [146, 205, 188], ghost: [142, 163, 159] };
   const targets = [
     [0, .30, .34, .22], [.03, .45, .38, .26], [.08, .65, .38, .22],
     [.18, .80, .38, .22], [.40, .95, .38, .19], [.66, 1.05, .46, .16],
