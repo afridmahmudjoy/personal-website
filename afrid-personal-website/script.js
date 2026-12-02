@@ -1138,7 +1138,7 @@ document.querySelectorAll('.document-reveal').forEach(button => {
   let activeProject = 0;
 
   const featuredProjects = [
-    ['posters', 'Turquoise — It’s Boots Weather'],
+    ['posters', 'Mother’s Day Poster (Modern)'],
     ['posters', 'Women’s Day For Red Crescent'],
     ['posters', 'BD MART Grand Opening Poster'],
     ['logos', 'BD MART Logo'],
@@ -1148,7 +1148,7 @@ document.querySelectorAll('.document-reveal').forEach(button => {
     ['videos', 'IQRA Video Advertisement']
   ];
   const featuredDetails = {
-    'Turquoise — It’s Boots Weather': { focus: 'Seasonal boot campaign', summary: 'A winter product campaign for TURQUOISE, built around a Chelsea boot hero image and a concise seasonal headline.' },
+    'Mother’s Day Poster (Modern)': { focus: 'Mother’s Day campaign', summary: 'A modern Mother’s Day poster, composed as a celebratory campaign visual.' },
     'Women’s Day For Red Crescent': { focus: 'Women’s Day awareness poster', summary: 'An awareness poster for Red Crescent Youth, created to mark International Women’s Day.' },
     'BD MART Grand Opening Poster': { focus: 'Store opening announcement', summary: 'A promotional announcement for the BD MART store opening, presented as a finished poster design.' },
     'BD MART Logo': { focus: 'Brand identity', summary: 'A standalone identity mark for BD MART, shown in its original logo artwork.' },
