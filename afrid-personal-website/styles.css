@@ -7435,3 +7435,57 @@ html[data-theme="light"] {
   .joy-loader-core { animation:none!important; }
 }
 
+
+/* Final brand gradient system: one ink-to-jade sweep, with no competing violet tones. */
+:root {
+  --brand-text-start:#183a42;
+  --brand-text-mid:#0c7169;
+  --brand-text-end:#277e73;
+}
+html[data-theme="dark"] {
+  --brand-text-start:#eef4f2;
+  --brand-text-mid:#a9d8c9;
+  --brand-text-end:#7cbea9;
+}
+@keyframes brand-text-sweep {
+  from { background-position:0% 50%; }
+  to { background-position:100% 50%; }
+}
+html[data-theme] #home .hero-name > strong,
+html[data-theme] #home .hero-name > strong :is(.hero-name-support,.hero-name-nickname),
+html[data-theme] #home .hero-name em,
+html[data-theme] #home :is(.hero-skill-typewriter,.hero-skill-words > span,.hero-stats strong,.hero-stats strong span,.gradient-word),
+html[data-theme] #portfolio-content :is(.about-grid h2,.section-heading h2,.creative-dna-head h3,
+  .creative-dna-detail h4,.skills-overview-card h3,.experience-overview-card h3,
+  .education-list h3,.turquoise-identity h2,.contact-section h2,.portfolio-category-heading h3,
+  .experience-overview-period,.education-list article > span,.about-section .stats-strip strong,
+  .credentials-showcase-card strong),
+html[data-theme] #portfolio-content :is(.about-grid h2,.section-heading h2,.contact-section h2,
+  .creative-dna-head h3,.turquoise-identity h2) :is(.muted,span),
+html[data-theme] .joy-loader-core {
+  background-image:linear-gradient(108deg,var(--brand-text-start) 0%,var(--brand-text-mid) 48%,var(--brand-text-end) 100%)!important;
+  background-size:175% 100%!important;
+  background-position:0% 50%!important;
+  background-clip:text!important;
+  -webkit-background-clip:text!important;
+  color:transparent!important;
+  -webkit-text-fill-color:transparent!important;
+  animation:brand-text-sweep 10s ease-in-out infinite alternate!important;
+  filter:none!important;
+  text-shadow:none!important;
+}
+@media(prefers-reduced-motion:reduce) {
+  html[data-theme] #home .hero-name > strong,
+  html[data-theme] #home .hero-name > strong :is(.hero-name-support,.hero-name-nickname),
+  html[data-theme] #home .hero-name em,
+  html[data-theme] #home :is(.hero-skill-typewriter,.hero-skill-words > span,.hero-stats strong,.hero-stats strong span,.gradient-word),
+  html[data-theme] #portfolio-content :is(.about-grid h2,.section-heading h2,.creative-dna-head h3,
+    .creative-dna-detail h4,.skills-overview-card h3,.experience-overview-card h3,
+    .education-list h3,.turquoise-identity h2,.contact-section h2,.portfolio-category-heading h3,
+    .experience-overview-period,.education-list article > span,.about-section .stats-strip strong,
+    .credentials-showcase-card strong),
+  html[data-theme] #portfolio-content :is(.about-grid h2,.section-heading h2,.contact-section h2,
+    .creative-dna-head h3,.turquoise-identity h2) :is(.muted,span),
+  html[data-theme] .joy-loader-core { animation:none!important; }
+}
+
