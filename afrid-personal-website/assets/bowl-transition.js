@@ -102,35 +102,31 @@
     });
   };
 
-  const edgeDistance = (px, py, tip, half, aspect, curve) => {
-    let nearest = Infinity;
-    for (let index = 0; index < curve.length - 1; index++) {
-      const a = curve[index], b = curve[index + 1];
-      const dx = b[0] - a[0], dy = b[1] - a[1];
-      const scale = clamp(((px - a[0]) * dx + (py - a[1]) * dy) / (dx * dx + dy * dy));
-      const ex = px - (a[0] + scale * dx), ey = py - (a[1] + scale * dy);
-      nearest = Math.min(nearest, Math.hypot(ex, ey));
-    }
-    const inside = py < tip && px < half * aspect * Math.pow(Math.max(0, 1 - py / tip), .72);
+  // The bowl boundary is a power curve. Measure the signed distance to it
+  // analytically instead of scanning 47 line segments for every canvas pixel.
+  // This removes hundreds of thousands of distance calculations per frame.
+  const edgeDistance = (px, py, tip, half, aspect) => {
+    const remaining = Math.max(0, 1 - py / Math.max(.001, tip));
+    const boundaryX = half * aspect * Math.pow(remaining, .72);
+    const inside = py < tip && px < boundaryX;
+    const slope = remaining > .0005
+      ? (-half * aspect * .72 / Math.max(.001, tip)) * Math.pow(remaining, -.28)
+      : 0;
+    const perpendicular = Math.abs(px - boundaryX) / Math.sqrt(1 + slope * slope);
     // A small inner bias keeps the glow on the bowl edge instead of washing
     // most of the viewport with the filled surface.
-    return (inside ? -nearest : nearest) - .035;
+    return (inside ? -perpendicular : perpendicular) - .035;
   };
 
   const drawBowl = (tip, half, softness, palette) => {
     const width = canvas.width, height = canvas.height, aspect = window.innerWidth / window.innerHeight;
-    const curve = [];
-    for (let index = 0; index < 48; index++) {
-      const yy = -.3 + (tip + .3) * index / 47;
-      curve.push([half * aspect * Math.pow(Math.max(0, 1 - yy / tip), .72), yy]);
-    }
     const image = context.createImageData(width, height);
     let offset = 0;
     for (let y = 0; y < height; y++) {
       const py = y / height;
       for (let x = 0; x < width; x++) {
         const px = Math.abs(x / width - .5) * aspect;
-        const distance = edgeDistance(px, py, tip, half, aspect, curve);
+        const distance = edgeDistance(px, py, tip, half, aspect);
         const fill = 1 - smooth((distance + softness) / (2 * softness));
         let color;
         if (palette.light) {
