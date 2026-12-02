@@ -7043,7 +7043,8 @@ html[data-theme] body :is(
     #0088d1 78%,
     #084c9e 100%
   ) !important;
-  background-size: 300% 300% !important;
+  background-size: 140% 140% !important;
+  background-repeat: no-repeat !important;
   background-position: 0% 50%;
   background-clip: text !important;
   -webkit-background-clip: text !important;
