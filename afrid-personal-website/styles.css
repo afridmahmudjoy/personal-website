@@ -7010,33 +7010,38 @@ html[data-theme="light"] #home .hero-name > strong :is(.hero-name-support,.hero-
 }
 
 
-/* Hero headline: animated mint -> cyan -> ocean-blue text with a glass-like shine. */
-@keyframes v4-glass-text-shine {
-  0%, 12% { background-position: 0% 50%, -180% 50%; }
-  62%, 100% { background-position: 0% 50%, 180% 50%; }
+/* Hero headline: preserve the original line box and animate the actual text gradient. */
+@keyframes v4-hero-gradient-flow {
+  0% { background-position: 0% 50%, -180% 50%; }
+  50% { background-position: 100% 50%, 0% 50%; }
+  100% { background-position: 0% 50%, 180% 50%; }
+}
+#home #hero-title {
+  overflow: visible !important;
 }
 #home #hero-title .gradient-word {
-  display: inline-block;
+  display: inline !important;
   position: relative;
   white-space: nowrap;
-  line-height: 1.12;
-  padding: 0.02em 0 0.12em;
-  margin-bottom: -0.12em;
+  line-height: inherit !important;
+  padding: 0 !important;
+  margin: 0 !important;
   background-image:
     linear-gradient(35deg, #68e3c4 0%, #22c3d6 45%, #0088d1 78%, #084c9e 100%),
     linear-gradient(110deg, transparent 34%, rgba(255,255,255,0) 42%, rgba(255,255,255,.98) 50%, rgba(255,255,255,0) 58%, transparent 66%);
-  background-size: 100% 100%, 240% 100%;
+  background-size: 220% 100%, 260% 100%;
   background-repeat: no-repeat;
   background-position: 0% 50%, -180% 50%;
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent !important;
   -webkit-text-fill-color: transparent !important;
-  animation: v4-glass-text-shine 3.6s ease-in-out infinite;
+  text-shadow: none !important;
+  animation: v4-hero-gradient-flow 4.8s ease-in-out infinite;
 }
 @media (prefers-reduced-motion: reduce) {
   #home #hero-title .gradient-word {
-    animation: none;
-    background-position: 0% 50%, 50% 50%;
+    animation: none !important;
+    background-position: 50% 50%, 50% 50%;
   }
 }
