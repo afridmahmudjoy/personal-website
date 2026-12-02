@@ -7615,3 +7615,9 @@ html[data-theme="dark"] #portfolio-content {
   --line-strong:#47605E!important; --accent:#70C8B3!important; --accent-strong:#91D8C4!important;
   --accent-soft:rgba(112,200,179,.11)!important; --shadow:rgba(0,0,0,.26)!important;
 }
+
+
+/* Replace the legacy violet About-section haze with a quiet jade halo. */
+html[data-theme] #portfolio-content #about::before {
+  background-image:radial-gradient(ellipse at 78% 16%,color-mix(in srgb,var(--accent) 8%,transparent),transparent 40%)!important;
+}
