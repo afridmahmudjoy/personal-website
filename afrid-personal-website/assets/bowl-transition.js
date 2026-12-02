@@ -76,6 +76,7 @@
   const paint = (chars, progress, spread, finalColor, accentColor, ghostColor) => {
     const amount = Math.max(1, chars.length);
     const highlighted = chars.filter((char) => char.dataset.highlight === 'true');
+    const palette = getPalette();
     chars.forEach((char, index) => {
       const local = clamp((progress * (1 + spread) - index / amount) / spread);
       const flagged = char.dataset.highlight === 'true';
@@ -91,42 +92,55 @@
         blur = 1.5 * (1 - smooth((local - .35) / .35));
       } else if (local >= .7) {
         opacity = 1;
-        const palette = getPalette();
         const hueProgress = flagged ? highlighted.indexOf(char) / Math.max(1, highlighted.length - 1) : 0;
         color = flagged ? mix(accentColor, palette.highlightEnd, hueProgress) : mix(accentColor, finalColor, smooth((local - .7) / .3));
         blur = 0;
       }
-      char.style.opacity = opacity.toFixed(3);
-      char.style.color = `rgb(${color.map((value) => Math.round(value)).join(',')})`;
-      char.style.filter = blur > .05 ? `blur(${blur.toFixed(2)}px)` : 'none';
+      const nextOpacity = opacity.toFixed(3);
+      const nextColor = `rgb(${color.map((value) => Math.round(value)).join(',')})`;
+      const nextFilter = blur > .05 ? `blur(${blur.toFixed(2)}px)` : 'none';
+      if (char.style.opacity !== nextOpacity) char.style.opacity = nextOpacity;
+      if (char.style.color !== nextColor) char.style.color = nextColor;
+      if (char.style.filter !== nextFilter) char.style.filter = nextFilter;
     });
   };
 
-  // The bowl boundary is a power curve. Measure the signed distance to it
-  // analytically instead of scanning 47 line segments for every canvas pixel.
-  // This removes hundreds of thousands of distance calculations per frame.
-  const edgeDistance = (px, py, tip, half, aspect) => {
-    const remaining = Math.max(0, 1 - py / Math.max(.001, tip));
-    const boundaryX = half * aspect * Math.pow(remaining, .72);
-    const inside = py < tip && px < boundaryX;
-    const slope = remaining > .0005
-      ? (-half * aspect * .72 / Math.max(.001, tip)) * Math.pow(remaining, -.28)
-      : 0;
-    const perpendicular = Math.abs(px - boundaryX) / Math.sqrt(1 + slope * slope);
+  // Exact distance to the original 47-segment bowl outline. The squared
+  // distance comparison avoids calling Math.hypot for every segment/pixel.
+  const edgeDistance = (px, py, tip, half, aspect, curve) => {
+    let nearestSquared = Infinity;
+    for (let index = 0; index < 47; index++) {
+      const a = curve[index], b = curve[index + 1];
+      const dx = b[0] - a[0], dy = b[1] - a[1];
+      const lengthSquared = dx * dx + dy * dy;
+      let scale = ((px - a[0]) * dx + (py - a[1]) * dy) / lengthSquared;
+      if (scale < 0) scale = 0;
+      else if (scale > 1) scale = 1;
+      const ex = px - (a[0] + scale * dx);
+      const ey = py - (a[1] + scale * dy);
+      const distanceSquared = ex * ex + ey * ey;
+      if (distanceSquared < nearestSquared) nearestSquared = distanceSquared;
+    }
+    const inside = py < tip && px < half * aspect * Math.pow(Math.max(0, 1 - py / tip), .72);
     // A small inner bias keeps the glow on the bowl edge instead of washing
     // most of the viewport with the filled surface.
-    return (inside ? -perpendicular : perpendicular) - .035;
+    return (inside ? -Math.sqrt(nearestSquared) : Math.sqrt(nearestSquared)) - .035;
   };
 
   const drawBowl = (tip, half, softness, palette) => {
     const width = canvas.width, height = canvas.height, aspect = window.innerWidth / window.innerHeight;
+    const curve = [];
+    for (let index = 0; index < 48; index++) {
+      const yy = -.3 + (tip + .3) * index / 47;
+      curve.push([half * aspect * Math.pow(Math.max(0, 1 - yy / tip), .72), yy]);
+    }
     const image = context.createImageData(width, height);
     let offset = 0;
     for (let y = 0; y < height; y++) {
       const py = y / height;
       for (let x = 0; x < width; x++) {
         const px = Math.abs(x / width - .5) * aspect;
-        const distance = edgeDistance(px, py, tip, half, aspect);
+        const distance = edgeDistance(px, py, tip, half, aspect, curve);
         const fill = 1 - smooth((distance + softness) / (2 * softness));
         let color;
         if (palette.light) {
@@ -152,11 +166,19 @@
   };
 
   let frame = 0;
+  let lastFrameTime = 0;
+  const isMobile = window.matchMedia('(max-width: 700px)').matches;
+  const frameInterval = isMobile ? 1000 / 30 : 0;
   let startTime = 0;
   let current = [.0, .0, .1];
   let lastScroll = -1;
   const update = (time) => {
     frame = 0;
+    if (frameInterval && time - lastFrameTime < frameInterval - 1) {
+      frame = window.requestAnimationFrame(update);
+      return;
+    }
+    lastFrameTime = time;
     if (!startTime) startTime = time;
     const height = Math.max(1, window.innerHeight);
     const q = window.scrollY / height;
