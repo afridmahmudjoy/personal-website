@@ -7583,3 +7583,18 @@ html[data-theme] #portfolio-content main > section :is(.skills-overview-card,.ex
 html[data-theme] #portfolio-content main > section :is(.skills-overview-card,.experience-overview-card,.credentials-showcase-card) p {
   color:var(--muted)!important;
 }
+
+
+/* The portfolio wrapper carries legacy scoped tokens; align it with the document theme. */
+html[data-theme="light"] #portfolio-content {
+  --bg:#F5F7F4; --bg-deep:#EEF2EF; --panel:rgba(255,255,255,.94); --panel-solid:#FFFFFF;
+  --panel-soft:#EDF3F0; --ink:#153036; --muted:#5E706E; --dim:#71827F;
+  --line:#DDE6E1; --line-strong:#B9CDC5; --accent:#0B786B; --accent-strong:#075F56;
+  --accent-soft:rgba(11,120,107,.09); --shadow:rgba(18,48,47,.08);
+}
+html[data-theme="dark"] #portfolio-content {
+  --bg:#0D1518; --bg-deep:#101B1F; --panel:rgba(21,33,38,.94); --panel-solid:#152126;
+  --panel-soft:#19292D; --ink:#EDF4F1; --muted:#A3B4B0; --dim:#829693;
+  --line:#2A3C40; --line-strong:#47605E; --accent:#70C8B3; --accent-strong:#91D8C4;
+  --accent-soft:rgba(112,200,179,.11); --shadow:rgba(0,0,0,.26);
+}
