@@ -127,7 +127,7 @@
     return (inside ? -Math.sqrt(nearestSquared) : Math.sqrt(nearestSquared)) - .035;
   };
 
-  const drawBowl = (tip, half, softness, palette) => {
+  const drawBowl = (tip, half, softness, palette, time = 0) => {
     const width = canvas.width, height = canvas.height, aspect = window.innerWidth / window.innerHeight;
     const curve = [];
     for (let index = 0; index < 48; index++) {
@@ -153,7 +153,10 @@
         } else {
           const rim = mix(palette.base, palette.rim, smooth(fill / .42) * .78);
           const deep = mix(rim, palette.inner, smooth((fill - .22) / .68) * .76);
-          const glow = Math.exp(-Math.pow((fill - .5) / .2, 2)) * .58;
+          // Match the light theme's bowl-edge glow profile, with a gentle
+          // breathing pulse so the turquoise edge remains visible on dark surfaces.
+          const pulse = .82 + .18 * (.5 + .5 * Math.sin(time * .0016));
+          const glow = Math.exp(-Math.pow((fill - .5) / .2, 2)) * .58 * pulse;
           color = mix(deep, palette.glow, glow);
         }
         image.data[offset++] = color[0];
@@ -197,7 +200,7 @@
     // Keep the opening glow comfortably above the hero's lower edge, then
     // restore its full scroll transition as the first viewport is left.
     const openingScale = 1 - .16 * (1 - smooth(q));
-    drawBowl(current[0] * openingScale, current[1], current[2] * openingScale, palette);
+    drawBowl(current[0] * openingScale, current[1], current[2] * openingScale, palette, time);
 
     const heroProgress = reducedMotion ? 1 : clamp((time - startTime - 220) / 1250);
     paint(heroChars, heroProgress, .35, palette.ink, palette.accent, palette.ghost);
@@ -225,7 +228,7 @@
     const q = window.scrollY / Math.max(1, window.innerHeight);
     const shape = interpolate(q);
     const openingScale = 1 - .16 * (1 - smooth(q));
-    drawBowl(shape[0] * openingScale, shape[1], shape[2] * openingScale, palette);
+    drawBowl(shape[0] * openingScale, shape[1], shape[2] * openingScale, palette, performance.now());
     paint(heroChars, 1, .35, palette.ink, palette.accent, palette.ghost);
     paint(statementChars, 1, .16, palette.ink, palette.accent, palette.ghost);
   };
