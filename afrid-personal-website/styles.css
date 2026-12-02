@@ -7567,3 +7567,19 @@ html[data-theme] .section-heading h2 { max-width:100%; }
 }
 
 
+
+
+/* Remove legacy blue and violet section washes so the theme stays consistent. */
+html[data-theme] #portfolio-content main > section {
+  background:var(--bg)!important;
+}
+html[data-theme] #portfolio-content main > .creative-dna {
+  background:var(--bg)!important;
+}
+html[data-theme] #portfolio-content main > section :is(.skills-overview-card,.experience-overview-card,.credentials-showcase-card) {
+  background-color:var(--panel-solid)!important;
+  border-color:var(--line)!important;
+}
+html[data-theme] #portfolio-content main > section :is(.skills-overview-card,.experience-overview-card,.credentials-showcase-card) p {
+  color:var(--muted)!important;
+}
