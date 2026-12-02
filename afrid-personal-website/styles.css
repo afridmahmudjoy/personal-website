@@ -7489,3 +7489,81 @@ html[data-theme] .joy-loader-core {
   html[data-theme] .joy-loader-core { animation:none!important; }
 }
 
+/* Premium system: warm paper in light mode, charcoal ink in dark mode, jade as the single accent. */
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg:#F5F7F4; --bg-deep:#EEF2EF; --panel:rgba(255,255,255,.94); --panel-solid:#FFFFFF;
+  --panel-soft:#EDF3F0; --ink:#153036; --muted:#5E706E; --dim:#71827F;
+  --line:#DDE6E1; --line-strong:#B9CDC5; --accent:#0B786B; --accent-strong:#075F56;
+  --accent-soft:rgba(11,120,107,.09); --shadow:rgba(18,48,47,.08); --star-opacity:0; --cloud-opacity:0;
+  background:#F5F7F4;
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg:#0D1518; --bg-deep:#101B1F; --panel:rgba(21,33,38,.94); --panel-solid:#152126;
+  --panel-soft:#19292D; --ink:#EDF4F1; --muted:#A3B4B0; --dim:#829693;
+  --line:#2A3C40; --line-strong:#47605E; --accent:#70C8B3; --accent-strong:#91D8C4;
+  --accent-soft:rgba(112,200,179,.11); --shadow:rgba(0,0,0,.26); --star-opacity:0; --cloud-opacity:0;
+  background:#0D1518;
+}
+html[data-theme] body,
+html[data-theme] #portfolio-content,
+html[data-theme] .portfolio-content { background:var(--bg)!important; color:var(--ink); }
+html[data-theme] .topbar { background:color-mix(in srgb,var(--bg) 93%,transparent)!important; border-color:var(--line)!important; }
+html[data-theme] .section-block,
+html[data-theme] .about-section,
+html[data-theme] .work-collections-section,
+html[data-theme] .skills-section,
+html[data-theme] .experience-section,
+html[data-theme] .credentials-section,
+html[data-theme] .education-section,
+html[data-theme] .turquoise-section,
+html[data-theme] .contact-section { background-color:transparent!important; }
+html[data-theme="light"] .ambient-glow { opacity:.55!important; background:radial-gradient(ellipse at 72% 14%,rgba(11,120,107,.07),transparent 39%)!important; }
+html[data-theme="dark"] .ambient-glow { opacity:.72!important; background:radial-gradient(ellipse at 72% 14%,rgba(112,200,179,.08),transparent 40%)!important; }
+
+/* Keep the gradient for major statements only; interface copy stays calm and readable. */
+html[data-theme] #home :is(.hero-name > strong,.hero-name em),
+html[data-theme] #portfolio-content :is(.about-grid h2,.section-heading h2,.leadership-grid h2,.contact-section h2,
+  .creative-dna-head h3,.turquoise-identity h2,.nucb-copy h2) {
+  background-image:linear-gradient(112deg,var(--ink) 0%,var(--accent) 58%,color-mix(in srgb,var(--accent) 74%,var(--ink)) 100%)!important;
+  background-size:100% 100%!important; background-position:center!important; background-clip:text!important;
+  -webkit-background-clip:text!important; color:transparent!important; -webkit-text-fill-color:transparent!important;
+  animation:none!important; filter:none!important; text-shadow:none!important;
+}
+html[data-theme] #home :is(.hero-name > strong,.hero-name em) { animation:brand-text-sweep 14s ease-in-out infinite alternate!important; background-size:180% 100%!important; }
+html[data-theme] #home .gradient-word { background:none!important; color:var(--accent)!important; -webkit-text-fill-color:var(--accent)!important; animation:none!important; }
+html[data-theme] #home .gradient-word .reveal-char { background:none!important; color:var(--accent)!important; -webkit-text-fill-color:currentColor!important; filter:none!important; }
+html[data-theme] #portfolio-content :is(.about-grid h2,.section-heading h2,.leadership-grid h2,.contact-section h2,
+  .creative-dna-head h3,.turquoise-identity h2,.nucb-copy h2) :is(span,.muted) { color:inherit!important; -webkit-text-fill-color:inherit!important; }
+html[data-theme] #home :is(.hero-name-support,.hero-name-nickname,.hero-skill-typewriter,.hero-skill-words > span,
+  .hero-stats strong,.hero-stats strong span),
+html[data-theme] #portfolio-content :is(.creative-dna-detail h4,.skills-overview-card h3,.experience-overview-card h3,
+  .experience-overview-period,.education-list h3,.education-list article > span,.portfolio-category-heading h3,
+  .about-section .stats-strip strong,.credentials-showcase-card strong) {
+  background:none!important; color:var(--ink)!important; -webkit-text-fill-color:currentColor!important;
+  animation:none!important; filter:none!important; text-shadow:none!important;
+}
+html[data-theme] #portfolio-content :is(.section-kicker,.skills-overview-card>span:first-child,.experience-overview-type,
+  .credentials-showcase-index,.credentials-showcase-count,.founder-label) { color:var(--accent)!important; }
+html[data-theme] .skills-overview-card,
+html[data-theme] .experience-overview-card,
+html[data-theme] .credentials-showcase-card,
+html[data-theme] .creative-dna-detail,
+html[data-theme] .portfolio-project-card,
+html[data-theme] .turquoise-showcase { background:var(--panel)!important; border-color:var(--line)!important; box-shadow:0 12px 32px var(--shadow)!important; }
+html[data-theme] :is(.portfolio-project-card,.skills-overview-card,.experience-overview-card,.credentials-showcase-card):hover {
+  border-color:var(--line-strong)!important; box-shadow:0 16px 38px var(--shadow)!important;
+}
+html[data-theme] :is(.section-aside,.about-text p,.skills-overview-card p,.experience-overview-card p,
+  .credentials-showcase-card p,.creative-dna-detail p,.hero-intro,.private-note) { color:var(--muted)!important; }
+html[data-theme] .section-heading h2 { max-width:100%; }
+@media(min-width:900px) {
+  html[data-theme] #experience .section-heading>div { max-width:58%; }
+  html[data-theme] #experience .section-heading h2 { font-size:clamp(42px,4.7vw,64px)!important; }
+}
+@media(prefers-reduced-motion:reduce) {
+  html[data-theme] #home :is(.hero-name > strong,.hero-name em) { animation:none!important; }
+}
+
+
