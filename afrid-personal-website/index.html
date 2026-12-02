@@ -24,6 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=loader-fix-20261124">
+  <link rel="stylesheet" href="assets/premium-refinement.css?v=20261203">
   <script src="assets/portfolio-data.js?v=20261125" defer></script>
   <script src="script.js?v=portfolio-gallery-20261125" defer></script>
 </head>
@@ -61,7 +62,7 @@
 
         <div class="hero-stats" aria-label="Experience and project highlights">
           <div><strong>7<span>+</span></strong><small>YEARS OF CREATIVE EXPERIENCE</small></div>
-          <div><strong>100<span>+</span></strong><small>PROJECTS COMPLETED</small></div>
+          <div><strong>54</strong><small>WORKS IN THE ARCHIVE</small></div>
         </div>
         <div class="hero-actions">
           <button class="explore-button interactive" id="explore-button" type="button">
@@ -88,7 +89,7 @@
 
       </div>
     </div>
-    <div class="opening-footer section-wrap"><span>SCROLL TO EXPLORE</span><span class="footer-line"></span><span>01, 10</span></div>
+    <div class="opening-footer section-wrap"><span>SCROLL TO EXPLORE</span><span class="footer-line"></span><span>01, 07</span></div>
     </div>
   </section>
 
@@ -140,7 +141,7 @@
         </div>
         <div class="stats-strip">
           <div><strong>7<span>+</span></strong><small>YEARS OF CREATIVE EXPERIENCE</small></div>
-          <div><strong>100<span>+</span></strong><small>PROJECTS COMPLETED</small></div>
+          <div><strong>54</strong><small>WORKS IN THE ARCHIVE</small></div>
           <div><strong>3</strong><small>CONNECTED INTERESTS</small></div>
           <div><strong>∞</strong><small>IDEAS TO EXPLORE</small></div>
         </div>
@@ -180,23 +181,27 @@
       <section class="work-collections-section section-block" id="work">
         <div class="section-wrap">
           <div class="section-heading">
-            <div><div class="section-kicker">08 / SELECTED WORK</div><h2>Made with<br><span class="muted">intention.</span></h2></div>
-            <p class="section-aside">A closer look at the work behind each collection. Browse every project here, then open any piece for a larger view.</p>
+            <div><div class="section-kicker">02 / SELECTED WORK</div><h2>Made with<br><span class="muted">intention.</span></h2></div>
+            <p class="section-aside">A considered selection across campaigns, identity, presentation and motion. Open a piece for its full view, or browse the complete archive.</p>
           </div>
-          <nav class="portfolio-category-nav" aria-label="Jump to a work collection">
-            <a href="#work-posters">01 <span>Posters</span></a>
-            <a href="#work-logos">02 <span>Logos</span></a>
-            <a href="#work-presentations">03 <span>Presentations</span></a>
-            <a href="#work-videos">04 <span>Video &amp; motion</span></a>
-          </nav>
-          <div class="portfolio-collections" id="portfolio-collections" aria-label="All portfolio projects"></div>
-          <p class="work-collections-note">SWIPE OR DRAG TO BROWSE · SELECT A PROJECT FOR THE FULL VIEW</p>
+          <div class="portfolio-featured-grid" id="portfolio-featured" aria-label="Featured projects"></div>
+          <details class="portfolio-archive">
+            <summary><span>Browse the full archive</span><span class="portfolio-archive-count">54 PROJECTS</span></summary>
+            <nav class="portfolio-category-nav" aria-label="Jump to a work collection">
+              <a href="#work-posters">01 <span>Posters</span></a>
+              <a href="#work-logos">02 <span>Logos</span></a>
+              <a href="#work-presentations">03 <span>Presentations</span></a>
+              <a href="#work-videos">04 <span>Video &amp; motion</span></a>
+            </nav>
+            <div class="portfolio-collections" id="portfolio-collections" aria-label="All portfolio projects"></div>
+            <p class="work-collections-note">SWIPE OR DRAG TO BROWSE · SELECT A PROJECT FOR THE FULL VIEW</p>
+          </details>
         </div>
       </section>
       <section class="skills-section section-block" id="skills">
         <div class="section-wrap">
           <div class="section-heading">
-            <div><div class="section-kicker">02 / SKILLS &amp; TOOLKIT</div><h2>Creative range.<br><span class="muted">Practical skills.</span></h2></div>
+            <div><div class="section-kicker">03 / SKILLS &amp; TOOLKIT</div><h2>Creative range.<br><span class="muted">Practical skills.</span></h2></div>
             <p class="section-aside">Creative digital design and content production—guided by visual judgment, storytelling, thoughtful composition and hands-on experience.</p>
           </div>
           <div class="skills-overview-grid">
@@ -213,7 +218,7 @@
       <section class="experience-section section-block" id="experience">
         <div class="section-wrap">
           <div class="section-heading">
-            <div><div class="section-kicker">03 / EXPERIENCE &amp; LEADERSHIP</div><h2>Work with purpose.<br><span class="muted">Grow through doing.</span></h2></div>
+            <div><div class="section-kicker">04 / EXPERIENCE &amp; LEADERSHIP</div><h2>Work with purpose.<br><span class="muted">Grow through doing.</span></h2></div>
             <p class="section-aside">Freelance design, teaching and college community roles shaped by taking responsibility and making useful things for people.</p>
           </div>
           <div class="experience-overview-list">
@@ -228,7 +233,7 @@
       <section class="credentials-section section-block" id="credentials">
         <div class="section-wrap">
           <div class="section-heading">
-            <div><div class="section-kicker">09 / CREDENTIALS &amp; RECOGNITION</div><h2>Learning,<br><span class="muted">leadership &amp; craft.</span></h2></div>
+            <div><div class="section-kicker">05 / CREDENTIALS &amp; RECOGNITION</div><h2>Learning,<br><span class="muted">leadership &amp; craft.</span></h2></div>
             <p class="section-aside">A selection of professional learning, student leadership and creative achievements gathered over the years.</p>
           </div>
           <div class="credentials-showcase">
@@ -247,7 +252,7 @@
       </section>
       <section class="education-section section-block" id="education">
         <div class="section-wrap">
-          <div class="section-kicker">10 / ACADEMIC BACKGROUND</div>
+          <div class="section-kicker">06 / ACADEMIC BACKGROUND</div>
           <div class="education-list">
             <article><span>2021</span><div><h3>Secondary School Certificate · Science</h3><p>Ideal School & College, Motijheel</p></div><b>SSC</b></article>
             <article><span>2023</span><div><h3>Higher Secondary Certificate · Business Studies</h3><p>Sabujbagh Government College</p></div><b>HSC</b></article>
@@ -262,7 +267,7 @@
       <section class="turquoise-section section-block" id="turquoise">
         <div class="section-wrap turquoise-layout">
           <div class="turquoise-identity">
-            <div class="section-kicker">11 / A PERSONAL VENTURE</div>
+            <div class="section-kicker">07 / A PERSONAL VENTURE</div>
             <div class="turquoise-brandmark" aria-label="Official Turquoise logo"><img class="turquoise-official-logo" src="turquoise-logo.svg" alt="Turquoise official logo"></div>
             <div class="founder-label">FOUNDER & CEO</div>
             <h2>TURQUOISE<br><span>Bangladesh.</span></h2>
@@ -333,7 +338,6 @@
             <div class="portfolio-case-fact"><span>PROJECT FOCUS</span><strong id="portfolio-dialog-focus"></strong></div>
             <div class="portfolio-case-fact"><span>DISCIPLINE</span><strong id="portfolio-dialog-discipline"></strong></div>
             <div class="portfolio-case-fact"><span>DELIVERABLE</span><strong id="portfolio-dialog-format"></strong></div>
-            <div class="portfolio-case-fact"><span>PROJECT FILE</span><strong id="portfolio-dialog-file"></strong></div>
           </div>
           <a class="portfolio-dialog-open" id="portfolio-dialog-open" href="#" target="_blank" rel="noopener noreferrer">OPEN ORIGINAL ↗</a>
         </aside>

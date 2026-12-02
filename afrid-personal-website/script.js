@@ -1115,6 +1115,7 @@ document.querySelectorAll('.document-reveal').forEach(button => {
 /* Four native horizontal rails for the full portfolio, with an in-page project viewer. */
 (() => {
   const mount = document.getElementById('portfolio-collections');
+  const featuredMount = document.getElementById('portfolio-featured');
   const groups = window.portfolioProjectGroups;
   const dialog = document.getElementById('portfolio-dialog');
   if (!mount || !dialog || !Array.isArray(groups) || !groups.length) return;
@@ -1123,7 +1124,6 @@ document.querySelectorAll('.document-reveal').forEach(button => {
   const title = document.getElementById('portfolio-dialog-title');
   const kicker = document.getElementById('portfolio-dialog-kicker');
   const category = document.getElementById('portfolio-dialog-category');
-  const fileName = document.getElementById('portfolio-dialog-file');
   const format = document.getElementById('portfolio-dialog-format');
   const projectFocus = document.getElementById('portfolio-dialog-focus');
   const discipline = document.getElementById('portfolio-dialog-discipline');
@@ -1136,6 +1136,27 @@ document.querySelectorAll('.document-reveal').forEach(button => {
   const cursorNodes = [...document.querySelectorAll('.cursor-dot, .cursor-ring')];
   let activeGroup = 0;
   let activeProject = 0;
+
+  const featuredProjects = [
+    ['posters', 'Turquoise — It’s Boots Weather'],
+    ['posters', 'Women’s Day For Red Crescent'],
+    ['posters', 'BD MART Grand Opening Poster'],
+    ['logos', 'BD MART Logo'],
+    ['logos', 'SHOBDO BUNON Logo'],
+    ['presentations', 'Presentation For BD MART'],
+    ['presentations', 'Understanding Schizophrenia For A Better Tomorrow (Presentation)'],
+    ['videos', 'IQRA Video Advertisement']
+  ];
+  const featuredDetails = {
+    'Turquoise — It’s Boots Weather': { focus: 'Seasonal boot campaign', summary: 'A winter product campaign for TURQUOISE, built around a Chelsea boot hero image and a concise seasonal headline.' },
+    'Women’s Day For Red Crescent': { focus: 'Women’s Day awareness poster', summary: 'An awareness poster for Red Crescent Youth, created to mark International Women’s Day.' },
+    'BD MART Grand Opening Poster': { focus: 'Store opening announcement', summary: 'A promotional announcement for the BD MART store opening, presented as a finished poster design.' },
+    'BD MART Logo': { focus: 'Brand identity', summary: 'A standalone identity mark for BD MART, shown in its original logo artwork.' },
+    'SHOBDO BUNON Logo': { focus: 'Brand identity', summary: 'A standalone identity mark for SHOBDO BUNON, shown in its original logo artwork.' },
+    'Presentation For BD MART': { focus: 'Business presentation', summary: 'A presentation deck for BD MART, available to browse in its original slide format.' },
+    'Understanding Schizophrenia For A Better Tomorrow (Presentation)': { focus: 'Educational presentation', summary: 'An educational slide deck about schizophrenia, presented as a complete PDF for detailed viewing.' },
+    'IQRA Video Advertisement': { focus: 'Product advertisement', summary: 'A short promotional video for IQRA. Use the player to view the complete motion piece.' }
+  };
 
   const make = (tag, className, text) => {
     const node = document.createElement(tag);
@@ -1347,6 +1368,33 @@ document.querySelectorAll('.document-reveal').forEach(button => {
     }
   });
 
+  if (featuredMount) {
+    featuredProjects.forEach(([groupId, projectTitle], index) => {
+      const groupIndex = groups.findIndex((group) => group.id === groupId);
+      const projectIndex = groups[groupIndex]?.projects.findIndex((project) => project.title === projectTitle) ?? -1;
+      if (groupIndex < 0 || projectIndex < 0) return;
+      const group = groups[groupIndex];
+      const project = group.projects[projectIndex];
+      const card = make('button', 'portfolio-featured-card');
+      card.type = 'button';
+      card.setAttribute('aria-label', `Open featured project: ${project.title}`);
+      const art = make('span', 'portfolio-featured-art');
+      const image = make('img');
+      image.src = project.preview;
+      image.alt = '';
+      image.loading = index < 4 ? 'eager' : 'lazy';
+      image.decoding = 'async';
+      art.append(image);
+      const info = make('span', 'portfolio-featured-info');
+      info.append(make('span', 'portfolio-featured-category', group.title));
+      info.append(make('strong', '', project.title));
+      info.append(make('span', 'portfolio-featured-action', 'VIEW PROJECT ↗'));
+      card.append(art, info);
+      card.addEventListener('click', () => showProject(groupIndex, projectIndex, true));
+      featuredMount.append(card);
+    });
+  }
+
   function showProject(groupIndex, projectIndex, openDialog = false) {
     activeGroup = groupIndex;
     activeProject = projectIndex;
@@ -1379,17 +1427,17 @@ document.querySelectorAll('.document-reveal').forEach(button => {
     title.textContent = project.title;
     category.textContent = group.title.toUpperCase();
     kicker.textContent = `CASE STUDY / ${group.number}.${String(activeProject + 1).padStart(2, '0')}`;
-    projectFocus.textContent = project.title;
+    const projectDetail = featuredDetails[project.title];
+    projectFocus.textContent = projectDetail?.focus || group.title;
     discipline.textContent = group.title;
-    fileName.textContent = project.fileName;
     format.textContent = project.format;
     const caseSummaries = {
-      posters: 'A campaign visual focused on the subject named in the title. Explore the artwork at full size, then move through the complete poster collection.',
-      logos: 'A standalone identity mark from the supplied logo collection. Explore the full-size artwork and compare it with other marks in this collection.',
-      presentations: 'A complete slide deck, available as a PDF. Browse it in its original format, then move through the other presentation projects.',
-      videos: 'A motion project available for playback. Play the supplied video here, then move through the rest of the motion collection.'
+      posters: `A poster design from the ${group.title.toLowerCase()} collection. Open the original artwork for a closer look.`,
+      logos: 'A standalone identity design from the logo collection. Open the original artwork for a closer look.',
+      presentations: 'A presentation deck available to browse in its original slide format.',
+      videos: 'A motion piece available to view in the project player.'
     };
-    caseCopy.textContent = caseSummaries[group.id] || 'Explore the finished project and its deliverable.';
+    caseCopy.textContent = projectDetail?.summary || caseSummaries[group.id] || 'Open the project to view its original artwork.';
     openOriginal.href = project.asset;
     openOriginal.textContent = project.type === 'image' ? 'VIEW FULL IMAGE ↗' : 'OPEN PROJECT FILE ↗';
     count.textContent = `${String(activeProject + 1).padStart(2, '0')} / ${String(group.projects.length).padStart(2, '0')}`;
