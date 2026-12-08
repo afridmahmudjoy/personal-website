@@ -7621,3 +7621,152 @@ html[data-theme="dark"] #portfolio-content {
 html[data-theme] #portfolio-content #about::before {
   background-image:radial-gradient(ellipse at 78% 16%,color-mix(in srgb,var(--accent) 8%,transparent),transparent 40%)!important;
 }
+
+
+/* V4.5 — mobile hero flow repair: remove legacy absolute positioning collisions. */
+@media (max-width: 760px) {
+  #home.opening {
+    display: block !important;
+    min-height: 100svh !important;
+    min-height: 100dvh !important;
+    height: auto !important;
+    max-height: none !important;
+    padding: 16px 0 24px !important;
+    overflow: visible !important;
+  }
+  #home .hero-window {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: stretch !important;
+    width: calc(100% - 24px) !important;
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 auto !important;
+    overflow: visible !important;
+  }
+  #home .opening-grid.section-wrap {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    align-content: flex-start !important;
+    justify-content: flex-start !important;
+    gap: 0 !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    padding: 12px 12px 8px !important;
+    margin: 0 !important;
+  }
+  #home .opening-copy {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    overflow: visible !important;
+  }
+  #home .hero-stats,
+  #home .hero-actions,
+  #home .hero-visual {
+    position: relative !important;
+    inset: auto !important;
+    transform: none !important;
+    float: none !important;
+    clear: both !important;
+  }
+  #home .hero-actions {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 14px 0 0 !important;
+    padding: 0 !important;
+    z-index: 2 !important;
+  }
+  #home .hero-actions .explore-button {
+    position: relative !important;
+    inset: auto !important;
+    grid-column: 1 / -1 !important;
+    display: flex !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    min-height: 48px !important;
+    margin: 0 !important;
+    transform: none !important;
+  }
+  #home .hero-contact-link {
+    position: relative !important;
+    inset: auto !important;
+    display: flex !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 40px !important;
+    margin: 0 !important;
+    transform: none !important;
+  }
+  #home .hero-visual {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 22px 0 0 !important;
+    padding: 0 0 12px !important;
+    overflow: visible !important;
+    z-index: 1 !important;
+  }
+  #home .portrait-frame {
+    position: relative !important;
+    inset: auto !important;
+    display: block !important;
+    flex: 0 0 auto !important;
+    width: clamp(142px, 42vw, 190px) !important;
+    max-width: 72% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 auto !important;
+    transform: none !important;
+  }
+  #home .portrait-frame .portrait-image {
+    position: relative !important;
+    inset: auto !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 !important;
+    transform: none !important;
+  }
+  #home .portrait-frame .hero-skill-rotator {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    margin: 10px 0 0 !important;
+    transform: none !important;
+  }
+  #home .availability-badge {
+    position: absolute !important;
+    top: 0 !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+  }
+  #home .opening-footer { display: none !important; }
+}
+
+@media (max-width: 380px) {
+  #home .opening-grid.section-wrap { padding-inline: 8px !important; }
+  #home .hero-visual { margin-top: 18px !important; }
+  #home .portrait-frame { width: 142px !important; }
+}
