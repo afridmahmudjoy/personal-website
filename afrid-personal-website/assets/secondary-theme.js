@@ -24,4 +24,24 @@
     write(theme);
     apply(theme);
   }));
+
+  // Reveal supporting-page sections as they enter view. Content stays visible
+  // when motion is reduced or IntersectionObserver is unavailable.
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    const revealTargets = [
+      ...document.querySelectorAll('.detail-page-content > .section-kicker, .detail-page-content > h1, .detail-page-content > .detail-page-intro, .detail-page-content > .award-highlights, .detail-page-content > .recognition-list, .detail-page-content > .detail-eca, .detail-page-content > .detail-page-note, .detail-page-content > .award-archive-card, .cv-page main > .section')
+    ];
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+    revealTargets.forEach((target) => {
+      target.classList.add('reveal-section');
+      revealObserver.observe(target);
+    });
+  }
 })();
