@@ -125,3 +125,44 @@ html[data-theme="light"] .detail-page-shell::before,html[data-theme="light"] bod
 @media(max-width:760px) { .detail-page-nav .detail-theme-toggle { min-height:31px;padding-inline:10px;font-size:8px; } }
 @media(max-width:500px) { .detail-page-nav .detail-theme-toggle { min-height:28px;padding-inline:8px;font-size:7px; } }
 @media(prefers-reduced-motion:reduce) { .detail-page-nav .detail-theme-toggle,.cv-page .theme-action { transition:none!important; } }
+
+
+/* V4 audit fixes: keep supporting-page navigation from squeezing into a narrow column. */
+@media(max-width:500px) {
+  .detail-page-header {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    align-items:start;
+    gap:10px;
+  }
+  .detail-page-brand { width:100%; }
+  .detail-page-nav {
+    width:100%;
+    max-width:none;
+    justify-content:flex-start;
+    flex-wrap:wrap;
+    gap:8px 12px;
+  }
+}
+
+/* Promote only elements that are actively entering; avoid persistent GPU layers on every section. */
+.detail-page-content > .section-kicker,
+.detail-page-content > h1,
+.detail-page-content > .detail-page-intro,
+.detail-page-content > .award-highlights,
+.detail-page-content > .recognition-list,
+.detail-page-content > .detail-page-note,
+.detail-page-content > .detail-eca,
+.detail-page-content > .award-archive-card,
+.cv-page .intro > *,
+.cv-page main > .section { will-change:auto; }
+.reveal-section:not(.is-visible) { will-change:opacity,transform,filter; }
+
+@media(prefers-reduced-motion:reduce) {
+  .detail-page-content > .reveal-section:not(.is-visible),
+  .cv-page main > .section.reveal-section:not(.is-visible) {
+    opacity:1!important;
+    filter:none!important;
+    transform:none!important;
+  }
+}
